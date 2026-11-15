@@ -115,7 +115,20 @@
                 "nowatchdog"
                 "preempt=full"
         ];
-        boot.kernelModules = [ "ntsync" ];
+
+boot.kernelModules = [ "ntsync" "v4l2loopback" ];
+
+  # Paquete del módulo v4l2loopback con postInstall en una sola línea
+  boot.extraModulePackages = [
+    (config.boot.kernelPackages.v4l2loopback.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + "rm -f $out/lib/modules/*/modules.*\n";
+    }))
+  ];
+
+  # Crear el dispositivo /dev/video10 con el nombre "Phone Camera"
+  boot.extraModprobeConfig = ''
+    options v4l2loopback devices=1 video_nr=10 card_label="Phone Camera" exclusive_caps=1
+  '';
 
         hardware.graphics = {
                 enable = true;

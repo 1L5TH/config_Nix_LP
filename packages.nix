@@ -86,6 +86,11 @@ in
                 vscode
                 #foot
 
+                v4l-utils
+                git-lfs
+                scrcpy 
+                android-tools
+
                 #clang
                 rustc
                 rust-analyzer
