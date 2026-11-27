@@ -5,7 +5,7 @@
         ...
 }:
 let
-        gowin_fhs = pkgs.buildFHSUserEnv {
+        gowin_fhs = pkgs.buildFHSEnv {
                 name = "gowin-ide-fhs";
                 targetPkgs = pkgs: with pkgs; [
                         openfpgaloader
