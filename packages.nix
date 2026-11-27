@@ -5,6 +5,51 @@
         ...
 }:
 let
+        gowin_fhs = pkgs.buildFHSUserEnv {
+                name = "gowin-ide-fhs";
+                targetPkgs = pkgs: with pkgs; [
+                        openfpgaloader
+                        libxcrypt-legacy
+                        libkrb5
+                        zlib
+                        glib
+                        fontconfig
+                        freetype
+                        dbus
+                        libGL
+                        libxkbcommon
+                        nss
+                        nspr
+                        alsa-lib
+                        expat
+                        libx11
+                        libxext
+                        libxrender
+                        libxi
+                        libxtst
+                        libxrandr
+                        libxcursor
+                        libxfixes
+                        libxcomposite
+                        libxdamage
+                        libxscrnsaver
+                        libxcb
+                        libxcb-wm
+                        libxcb-image
+                        libxcb-keysyms
+                        libxcb-render-util
+                ];
+                runScript = "bash";
+        };
+
+        gowin_script = pkgs.writeShellScriptBin "gowin-ide" ''
+                GOWIN_DIR="$HOME/tools/gowin"
+                export QT_QPA_PLATFORM=xcb
+                export QT_XCB_GL_INTEGRATION=none
+                export LD_LIBRARY_PATH="/lib:/usr/lib:$GOWIN_DIR/IDE/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+                exec ${gowin_fhs}/bin/gowin-ide-fhs -c "exec \"$GOWIN_DIR/IDE/bin/gw_ide\" \"\$@\""
+        '';
+
         suyu_script = pkgs.writeShellScriptBin "suyu" "
     bash appimage-run ./Downloads/Suyu-Linux_x86_64.AppImage
   ";
@@ -122,6 +167,7 @@ in
                 swaylock
                 nomacs
                 suyu_script
+                gowin_script
 
                 #libsForQt5.qtstyleplugin-kvantum
                 libsForQt5.qt5ct
